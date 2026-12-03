@@ -1,0 +1,62 @@
+@page
+@model PMS_Razor_Repository.Pages.Products.CreateModel
+@{
+    ViewData["Title"] = "Create Product";
+}
+
+<h2>Create Product</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Product.Title" class="form-label">Title</label>
+                <input asp-for="Product.Title" class="form-control" />
+                <span asp-validation-for="Product.Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Product.description" class="form-label">Description</label>
+                <input asp-for="Product.description" class="form-control" />
+                <span asp-validation-for="Product.description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ImageFile" class="form-label">Product Image</label>
+                <input asp-for="ImageFile" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+                <span asp-validation-for="ImageFile" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Product.price" class="form-label">Price</label>
+                <input asp-for="Product.price" class="form-control" type="number" />
+                <span asp-validation-for="Product.price" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Product.quantity" class="form-label">Quantity</label>
+                <input asp-for="Product.quantity" class="form-control" type="number" />
+                <span asp-validation-for="Product.quantity" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Product.status" class="form-label">Status</label>
+                <select asp-for="Product.status" class="form-select">
+                    <option value="Available">Available</option>
+                    <option value="Not-Available">Not-Available</option>
+                </select>
+                <span asp-validation-for="Product.status" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Create</button>
+            <a asp-page="Index" class="btn btn-secondary">Back to List</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
